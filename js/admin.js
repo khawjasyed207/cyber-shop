@@ -1,5 +1,5 @@
-const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
-const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_URL = "https://epyjtihbrbahspxlybmj.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_n3LK2u-Xr9pk_i_oT1vgGA_xTm2Z5mp";
 
 const statusMessage = document.getElementById("admin-status");
 const usersList = document.getElementById("users-list");
