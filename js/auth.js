@@ -1,0 +1,48 @@
+const SUPABASE_URL = "https://epyjtihbrbahspxlybmj.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_n3LK2u-Xr9pk_i_oT1vgGA_xTm2Z5mp";
+
+const form = document.getElementById("login-form");
+const emailInput = document.getElementById("login-email");
+const passwordInput = document.getElementById("login-password");
+const button = document.getElementById("login-button");
+const message = document.getElementById("login-message");
+
+async function setupLogin() {
+  try {
+    const { createClient } = await import(
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+    );
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      message.textContent = "Signing in…";
+
+      try {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: emailInput.value.trim(),
+          password: passwordInput.value,
+        });
+
+        if (error || !data.session) {
+          message.textContent = "Unable to sign in. Check your email and password.";
+          return;
+        }
+
+        window.location.assign("./catalogue.html#catalogue");
+      } catch {
+        message.textContent = "Sign-in is unavailable. Please try again.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    message.textContent = "";
+    button.disabled = false;
+  } catch {
+    message.textContent = "Sign-in could not load. Check your Supabase settings and reload.";
+  }
+}
+
+setupLogin();
