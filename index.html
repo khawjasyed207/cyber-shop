@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Hardware Lab — Security, Networking &amp; Forensics Hardware Catalogue</title>
+    <meta name="description" content="A curated static catalogue of 20 genuine hardware devices across network diagnostics, security lab education, electronics debugging, radio and forensics, and hardware authentication." />
+    <meta property="og:title" content="Cyber Hardware Lab" />
+    <meta property="og:description" content="A curated static catalogue of 20 genuine hardware devices for defensive security, troubleshooting, digital forensics, and authorised lab education." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/devices.js" defer></script>
+    <script src="./js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="hero-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a class="brand-link" href="./index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 3h6"></path>
+                <path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path>
+                <path d="M7.5 14h9"></path>
+              </svg>
+            </span>
+            <span>Cyber Hardware Lab</span>
+          </a>
+
+          <nav class="site-nav" aria-label="Primary">
+            <a class="nav-link" href="./index.html" aria-current="page">Catalogue</a>
+            <a class="nav-link" href="#catalogue">Devices</a>
+            <a class="nav-link" href="#lab-scope">Lab Scope</a>
+            <a class="nav-link" href="#photo-slots">Photo Slots</a>
+          </nav>
+
+          <a id="header-search-trigger" class="header-cta" href="#search-input">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <span>Search devices</span>
+          </a>
+        </div>
+      </header>
+
+      <section class="hero-main" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-row">
+              <span class="eyebrow-text">Hardware Reference Catalogue</span>
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+            </div>
+            <h1 id="hero-title" class="hero-title">Cyber Hardware Lab</h1>
+            <p class="hero-subtitle">
+              A curated reference of 20 genuine devices across networking, security education, electronics debugging, radio forensics, and hardware authentication.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary-cyan" href="#catalogue">
+                <span>Explore devices</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="M13 5l7 7-7 7"></path>
+                </svg>
+              </a>
+              <span class="hero-meta-note">20 devices &middot; 5 disciplines &middot; Beginner-friendly notes</span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-stage">
+              <div class="hero-photo-frame">
+                <img
+                  src="./images/devices/flipper-zero.jpg"
+                  alt="Flipper Zero handheld hardware multitool running Sub-GHz frequency scanning"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+              <div class="hero-caption-bar">
+                <span>Featured hardware: Flipper Zero &mdash; handheld hardware multitool</span>
+                <a class="hero-caption-link" href="./device.html?id=flipper-zero">Inspect specs &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <main id="catalogue" class="catalogue-section">
+      <div class="container">
+        <div class="catalogue-header">
+          <div>
+            <div class="section-kicker">
+              <span>Device Catalogue</span>
+              <span class="section-kicker-rule" aria-hidden="true"></span>
+            </div>
+            <h2 class="section-title">Browse the catalogue</h2>
+            <p class="section-subtitle">
+              Filter by lab discipline or search device names, interfaces, and defensive use cases.
+            </p>
+          </div>
+
+          <div class="search-wrap">
+            <label for="search-input" class="sr-only">Search devices, features, and uses</label>
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="Search devices, features, or uses..."
+              autocomplete="off"
+            />
+            <button id="search-clear-btn" class="search-clear-btn" type="button" aria-label="Clear search query" hidden>&times;</button>
+          </div>
+        </div>
+
+        <div class="filter-toolbar">
+          <div id="category-filters" class="filter-buttons" role="group" aria-label="Filter devices by category"></div>
+          <div class="results-bar">
+            <p id="results-summary" class="results-summary" aria-live="polite"></p>
+            <button id="clear-filters-btn" class="clear-filters-btn" type="button" hidden>Clear filters</button>
+          </div>
+        </div>
+
+        <div id="device-grid" class="device-grid"></div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <h3 class="empty-state-title">No matching hardware found</h3>
+          <p id="empty-state-desc" class="empty-state-text">
+            Try clearing your filters or searching by interface or protocol.
+          </p>
+          <button id="empty-reset-btn" class="btn-navy" type="button">Clear filters</button>
+        </div>
+      </div>
+    </main>
+
+    <section id="lab-scope" class="lab-info-section">
+      <div class="container lab-info-grid">
+        <div class="lab-info-block">
+          <h3>Defensive &amp; Educational Focus</h3>
+          <p>
+            Every hardware profile emphasises network troubleshooting, firmware debugging, digital forensics preservation, and authorised classroom demonstrations—without attack payloads or bypass instructions.
+          </p>
+        </div>
+        <div id="photo-slots" class="lab-info-block">
+          <h3>Verified Exact-Model Photos</h3>
+          <p>
+            8 verified open-licensed photographs are bundled locally in <code>images/devices/</code> and documented in <code>IMAGE-SOURCES.md</code>. Remaining slots display a styled pending card with their exact target filename.
+          </p>
+        </div>
+        <div class="lab-info-block">
+          <h3>Editable Static Data</h3>
+          <p>
+            All 20 devices, categories, technical notes, and image paths live in <code>js/devices.js</code> so you can update entries or supply missing photos without editing the page layout.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Cyber Hardware Lab &mdash; Static GitHub Pages Catalogue</span>
+        <div class="footer-links">
+          <a href="./index.html">Home</a>
+          <a href="#catalogue">Catalogue</a>
+          <a href="./device.html?id=flipper-zero">Featured: Flipper Zero</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
