@@ -1,5 +1,6 @@
 const SUPABASE_URL = "https://epyjtihbrbahspxlybmj.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_n3LK2u-Xr9pk_i_oT1vgGA_xTm2Z5mp";
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_n3LK2u-Xr9pk_i_oT1vgGA_xTm2Z5mp";
 
 const form = document.getElementById("login-form");
 const emailInput = document.getElementById("login-email");
@@ -30,7 +31,30 @@ async function setupLogin() {
           return;
         }
 
-        window.location.assign("./catalogue.html#catalogue");
+        message.textContent = "Checking account access…";
+
+        const { error: adminError } = await supabase.functions.invoke(
+          "manage-users",
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${data.session.access_token}`,
+            },
+          },
+        );
+
+        if (!adminError) {
+          window.location.assign("./admin.html");
+          return;
+        }
+
+        if (adminError.context?.status === 403) {
+          window.location.assign("./catalogue.html#catalogue");
+          return;
+        }
+
+        message.textContent =
+          "Signed in, but could not verify your access. Please try again.";
       } catch {
         message.textContent = "Sign-in is unavailable. Please try again.";
       } finally {
@@ -41,7 +65,8 @@ async function setupLogin() {
     message.textContent = "";
     button.disabled = false;
   } catch {
-    message.textContent = "Sign-in could not load. Check your Supabase settings and reload.";
+    message.textContent =
+      "Sign-in could not load. Check your Supabase settings and reload.";
   }
 }
 
