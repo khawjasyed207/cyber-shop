@@ -29,7 +29,8 @@
       color: #10213d;
     }
 
-    .admin-card-header {
+    .admin-card-header,
+    .admin-form-wrap {
       padding: clamp(1rem, 3vw, 1.75rem);
     }
 
@@ -41,13 +42,77 @@
       background: #eef7ff;
     }
 
+    .admin-form-wrap {
+      border-top: 1px solid #e3eaf4;
+    }
+
+    .admin-form-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .admin-field {
+      display: grid;
+      gap: 0.375rem;
+      align-content: start;
+    }
+
+    .admin-field label {
+      font-weight: 600;
+    }
+
+    .admin-field input {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #9aacc2;
+      border-radius: 0.375rem;
+      background: #fff;
+      color: #10213d;
+      font: inherit;
+    }
+
+    .admin-field small {
+      color: #425770;
+    }
+
+    .admin-button {
+      padding: 0.625rem 1rem;
+      border: 1px solid transparent;
+      border-radius: 0.375rem;
+      background: #075985;
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-button:hover {
+      background: #0c4a6e;
+    }
+
+    .admin-button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .admin-button:focus-visible,
+    .admin-field input:focus-visible,
+    .admin-table-wrap:focus-visible {
+      outline: 3px solid #0891b2;
+      outline-offset: 2px;
+    }
+
     .admin-table-wrap {
       overflow-x: auto;
     }
 
     .admin-table {
       width: 100%;
-      min-width: 34rem;
+      min-width: 28rem;
       border-collapse: collapse;
       text-align: left;
     }
@@ -56,6 +121,7 @@
     .admin-table td {
       padding: 0.875rem 1rem;
       border-top: 1px solid #e3eaf4;
+      overflow-wrap: anywhere;
     }
 
     .admin-table th {
@@ -66,8 +132,17 @@
     .admin-table tbody tr:hover {
       background: #f6faff;
     }
+
+    .admin-pagination {
+      margin: 1rem;
+    }
+
+    .admin-card [hidden] {
+      display: none;
+    }
   </style>
 </head>
+
 <body>
   <div class="hero-shell">
     <header class="site-header">
@@ -82,7 +157,7 @@
     <section class="admin-hero" aria-labelledby="admin-title">
       <div class="container">
         <h1 id="admin-title" class="hero-title">Admin Dashboard</h1>
-        <p class="hero-subtitle">View accounts registered with Cyber Hardware Lab.</p>
+        <p class="hero-subtitle">Manage Cyber Hardware Lab user accounts.</p>
       </div>
     </section>
   </div>
@@ -94,23 +169,63 @@
         <p id="admin-status" class="admin-status" role="status">
           Checking admin access…
         </p>
+        <noscript>
+          <p>Enable JavaScript to manage user accounts.</p>
+        </noscript>
       </div>
 
-      <div class="admin-table-wrap"
-           role="region"
-           aria-label="User accounts table"
-           tabindex="0">
-        <table class="admin-table">
-          <thead>
-            <tr>
-              <th scope="col">Email</th>
-              <th scope="col">Created</th>
-              <th scope="col">Status</th>
-              <th scope="col">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="users-list"></tbody>
-        </table>
+      <div id="admin-controls" hidden>
+        <div class="admin-form-wrap">
+          <form id="create-user-form" method="post" aria-labelledby="create-user-heading">
+            <h3 id="create-user-heading">Add a user</h3>
+
+            <div class="admin-form-fields">
+              <div class="admin-field">
+                <label for="new-username">Username</label>
+                <input id="new-username" name="username" type="text"
+                       maxlength="80" required>
+              </div>
+
+              <div class="admin-field">
+                <label for="new-email">Email</label>
+                <input id="new-email" name="email" type="email" required>
+              </div>
+
+              <div class="admin-field">
+                <label for="new-password">Initial password</label>
+                <input id="new-password" name="password" type="password"
+                       minlength="12" autocomplete="new-password"
+                       aria-describedby="password-hint" required>
+                <small id="password-hint">Use at least 12 characters.</small>
+              </div>
+            </div>
+
+            <button id="create-user-button" class="admin-button" type="submit" disabled>
+              Add User
+            </button>
+          </form>
+        </div>
+
+        <div class="admin-table-wrap"
+             role="region"
+             aria-label="User accounts table"
+             tabindex="0">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th scope="col">Username</th>
+                <th scope="col">Email</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-list"></tbody>
+          </table>
+        </div>
+
+        <button id="load-more-users" class="admin-button admin-pagination"
+                type="button" hidden>
+          Load more users
+        </button>
       </div>
     </section>
   </main>
