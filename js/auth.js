@@ -40,6 +40,7 @@ async function setupLogin() {
             headers: {
               Authorization: `Bearer ${data.session.access_token}`,
             },
+            body: { action: "list", page: 1 },
           },
         );
 
