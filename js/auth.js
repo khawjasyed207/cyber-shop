@@ -17,16 +17,32 @@ async function setupLogin() {
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!/^[^\s@]+@[^\s@]+$/.test(email)) {
+        message.textContent = "Enter a valid email address.";
+        emailInput.focus();
+        return;
+      }
+
+      if (!password) {
+        message.textContent = "Enter your password.";
+        passwordInput.focus();
+        return;
+      }
+
       button.disabled = true;
       message.textContent = "Signing in…";
 
       try {
         const { data, error } = await supabase.auth.signInWithPassword({
-          email: emailInput.value.trim(),
-          password: passwordInput.value,
+          email,
+          password,
         });
 
-        if (error || !data.session) {
+        if (error || !data?.session) {
           message.textContent = "Unable to sign in. Check your email and password.";
           return;
         }
